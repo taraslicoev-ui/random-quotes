@@ -1,4 +1,4 @@
-import { currentQuote } from './quote.js';
+import { currentQuote } from '../../index.js';
 
 const favoritesContainer = document.getElementById('favorites-container');
 const toggleBtn = document.getElementById('toggle-favorite-btn');
@@ -8,7 +8,7 @@ hideBtn(toggleBtn);
 
 function toggleFavorite() {
   currentQuote.isFavorite = !currentQuote.isFavorite;
-  toggleFavoriteIcon(currentQuote.isFavorite, toggleBtn)
+  toggleFavoriteIcon(currentQuote.isFavorite, toggleBtn);
 
   if (currentQuote.isFavorite) {
     showFavoriteCard(

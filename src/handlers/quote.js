@@ -1,13 +1,10 @@
-import quotes from "../data/quotes.js";
 import { generateRandomInt } from '../utils.js';
 import { handleFavorite } from './favorites.js';
 
-let currentQuote = null;
-
-function handlerQuote() {
-  const randomQuote = choseRandomQuote(quotes)
-  currentQuote = randomQuote
-  displayQuote(randomQuote)
+function handleQuote(quotes, setCurrentQuote) {
+  const randomQuote = choseRandomQuote(quotes);
+  setCurrentQuote(randomQuote);
+  displayQuote(randomQuote);
 }
 
 function displayQuote(quote) {
@@ -24,4 +21,4 @@ function choseRandomQuote(quotes) {
   return quotes[randomIndex];
 }
 
-export { handlerQuote, currentQuote };
+export { handleQuote };
