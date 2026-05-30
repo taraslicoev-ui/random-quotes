@@ -1,19 +1,20 @@
 import { currentQuote } from '../../index.js';
 
 const favoritesContainer = document.getElementById('favorites-container');
-const toggleBtn = document.getElementById('toggle-favorite-btn');
-toggleBtn.addEventListener('click', toggleFavorite);
+const favoriteBtn = document.getElementById('favorite-btn');
+favoriteBtn.addEventListener('click', () => toggleFavorite(currentQuote));
 
-hideBtn(toggleBtn);
+hideBtn(favoriteBtn);
 
-function toggleFavorite() {
-  currentQuote.isFavorite = !currentQuote.isFavorite;
-  toggleFavoriteIcon(currentQuote.isFavorite, toggleBtn);
+function toggleFavorite(quote) {
+  quote.isFavorite = !quote.isFavorite;
+  const { text, author, isFavorite } = quote;
+  toggleFavoriteBtnIcon(isFavorite, favoriteBtn);
 
-  if (currentQuote.isFavorite) {
+  if (isFavorite) {
     showFavoriteCard(
-      currentQuote.text,
-      currentQuote.author,
+      text,
+      author,
       favoritesContainer
     );
   } else {
@@ -22,11 +23,11 @@ function toggleFavorite() {
 }
 
 function handleFavorite (isFavorite) {
-  showBtn(toggleBtn);
-  toggleFavoriteIcon(isFavorite, toggleBtn);
+  showBtn(favoriteBtn);
+  toggleFavoriteBtnIcon(isFavorite, favoriteBtn);
 }
 
-function toggleFavoriteIcon (isFavorite, el) {
+function toggleFavoriteBtnIcon (isFavorite, el) {
   el.classList.toggle('fa', isFavorite);
   el.classList.toggle('far', !isFavorite);
 }
